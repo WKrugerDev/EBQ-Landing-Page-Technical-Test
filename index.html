@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+	<head>
+		<meta charset="UTF-8">
+		<title>EBQ | Integrated Marketing Services</title>
+		<meta name="viewport" content="width=device-width, initial-scale=1.0">
+		<meta name="description" content="EBQ provides integrated marketing services including web development, email marketing, and digital strategy to help businesses grow.">
+		<link href="https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
+		<link rel="stylesheet" href="styles.css">
+	</head>
+		
+	<body>
+		<nav class="navbar">
+            <img src="assets/logo-blue-160x160-1.png" alt="EBQ Logo">
+            <button class="contact-btn contact-btn-nav">CONTACT US</button>
+    	</nav>
+		<section class="hero-section">
+			<div class="container hero-row">
+				<div class="hero-text col-50 push-right">
+					<h1>Integrated <br /><span class="bold-text">Marketing Services</span></h1>
+					<p>We turn your marketing plans into action by building on your ideas and executiting initiateives alongside you and your team. Get a complete department that can pivot to different areas of marketing based on your needs.</p>		
+				</div>
+			<div class="hero-empty col-50 " aria-hidden="true"></div>
+		</section>
+		<section class="feature-section">
+			<div class="container">
+    			<div class="feature-row row-1">
+					<div class="feature-text col-50 push-right order-first">
+						<h2>We're experts with <span class="bold-text">modern marketing tools</span>, so you don't have to be!</h2>
+						<p>With hands-on experience in B2B's most innovative apps and tools, we take a data-driven approach to continually improve prospective engagement. Whether we work directly out of your platform or provide out insights manually, you always get full visibility into the process.</p>
+					</div>
+					<div class="feature-image col-50 order-last">
+						<img src="assets/Marketing_Tools.svg" alt="Icons representing modern marketing tools and platforms">
+					</div>
+   	 			</div>
+			<div class="feature-row row-2">
+					<div class="feature-text col-50 push-right order-last">
+						<h2><span class="bold-text">The best way</span> to build a marketing team</h2>
+						<p>With EBQ, you're not just hiring a marketing specialist. You're getting an entire marketing department at a fraction of the cost and effort of hiring internally.<br><br> For each project, we provide: a Success Manager to drive high-level strategy, a Project Manager to oversee day-to-day operations, and on or more Specialists working diligently to amplify your brand.</p>
+					</div>
+					<div class="feature-image col-50 order-first">
+						<img src="assets/Complete-Department-Marketing.png" alt="Images of members of marketing team">
+					</div>
+   	 			</div>
+			</div>
+		</section>
+		<section class="cta">
+			<div class="container cta-content">
+					<h2>Looking to take your <span class="bold-text">marketing to the next level?</span><br /><br /></h2>
+					<button class="contact-btn contact-btn-cta">CONTACT US</button>
+			</div>
+		</section>
+
+		<!-- Contact Modal -->
+		<div class="modal-overlay" id="contactModal" role="dialog" aria-modal="true" aria-labelledby="contactModalTitle">
+			<div class="modal">
+				<button class="modal-close" id="closeModal" aria-label="Close modal">&times;</button>
+				<h3 id="contactModalTitle">Get in Touch</h3>
+				<form id="contactForm">
+					<label for="name">Name:</label>
+					<input type="text" id="name" name="name" required>
+
+					<label for="email">Email:</label>
+					<input type="email" id="email" name="email" required>	
+					
+					<label for="message">Message:</label>
+					<textarea id="message" name="message" required></textarea>
+
+					<button type="submit" class="contact-btn">Send</button>
+				</form>
+			</div>
+
+		</div>
+
+		<!-- Confirmation Modal -->
+		<div class="modal-overlay" id="confirmModal" role="dialog" aria-modal="true" aria-labelledby="confirmModalTitle">
+    		<div class="modal confirm-modal">
+        		<p id="confirmTitle">Message sent successfully!</p>
+        		<button class="contact-btn" id="closeConfirm">OK</button>
+    		</div>
+		</div>
+
+		<script type="text/javascript">
+			// Simulated send - no backend present in this test environment
+			// In production this would POST to a server endpoint or use a service like Formspree/EmailJS
+
+			//Get references to elements
+			const contactBtns = document.querySelectorAll('.contact-btn-nav, .contact-btn-cta');
+			const contactModal = document.getElementById('contactModal');
+			const confirmModal = document.getElementById('confirmModal');
+			const closeModal = document.getElementById('closeModal');
+			const closeConfirm = document.getElementById('closeConfirm');
+			const contactForm = document.getElementById('contactForm');
+
+			//Open contact modal when any Contact Us button is clicked
+			contactBtns.forEach(btn => {
+				btn.addEventListener('click', function(){
+					contactModal.classList.add('active');
+				});
+			});
+
+			//Close contact model via the X button
+			closeModal.addEventListener('click', function(){
+				contactModal.classList.remove('active');
+			});
+
+			//Close contact modal when clicking outside the modal content
+			contactModal.addEventListener('click', function(e){
+				if(e.target === contactModal){
+					contactModal.classList.remove('active');
+				}
+			});
+
+			//Handle form submission
+			contactForm.addEventListener('submit', function(e){
+				e.preventDefault(); // Prevent actual form submission
+				contactModal.classList.remove('active'); // Close contact form/modal
+				confirmModal.classList.add('active'); // Show confirmation message/modal
+				contactForm.reset(); // Reset form fields
+			});
+
+			//Close confirmation modal
+			closeConfirm.addEventListener('click', function(){
+				confirmModal.classList.remove('active');
+			});
+		</script>
+	</body>
+</html>
